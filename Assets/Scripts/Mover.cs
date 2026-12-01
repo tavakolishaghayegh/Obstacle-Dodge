@@ -2,9 +2,9 @@
 
 public class Mover : MonoBehaviour
 {
-    float xValue = 0.01f;
-    float yValue= 0.05f;
-    float zValue= 0f;
+    [SerializeField]float xValue = 0.01f;
+    [SerializeField]float yValue= 0.001f;
+    [SerializeField]float zValue= 0f;
    
     void Start()
     {
