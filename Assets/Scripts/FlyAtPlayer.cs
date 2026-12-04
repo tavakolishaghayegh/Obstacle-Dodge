@@ -2,12 +2,13 @@ using UnityEngine;
 
 public class FlyAtPlayer : MonoBehaviour
 {
-    [SerializeField] float flyspeed=0.1f;
+    [SerializeField] float flyspeed=5;
     [SerializeField] Transform player;
     Vector3 playerPosition;
    
     void Start()
     {
+        gameObject.SetActive(false);
         playerPosition=player.transform.position;
        
         
@@ -23,6 +24,7 @@ public class FlyAtPlayer : MonoBehaviour
     }
     void MoveToPlay()
     {
+        playerPosition=player.position;
         transform.position=Vector3.MoveTowards(transform.position,playerPosition,Time.deltaTime*flyspeed);
         
     }
@@ -30,7 +32,7 @@ public class FlyAtPlayer : MonoBehaviour
     {
         if (transform.position==playerPosition)
         {
-            Destroy(gameObject);
+            gameObject.SetActive(false);
             
         }
         
